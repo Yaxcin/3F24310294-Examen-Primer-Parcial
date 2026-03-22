@@ -1,0 +1,67 @@
+@startuml
+class RentaFacil {
+    + RegistrarCliente(Cliente)
+    + RegistrarVehiculo(Vehiculo)
+    + RegistrarAlquiler(Alquiler)
+    + FinalizarAlquiler(Alquiler)
+}
+
+class Cliente {
+    - id
+    - nombre
+    - dni
+    - telefono
+    + Alquilar(Vehiculo)
+}
+
+class Alquiler {
+    - codigoAlquiler
+    - fechaInicio
+    - fechaFin
+    - costoTotal
+    - estado
+    - Cliente cliente
+    + CalcularCosto(Vehiculo)
+    + Finalizar()
+}
+
+class Vehiculo {
+    - placa
+    - marca
+    - modelo
+    - anio
+    - precioPorDia
+    - disponible
+    + Alquilar()
+    + Devolver()
+}
+
+class Auto {
+    + Alquilar()
+    + Devolver()
+}
+
+class Moto {
+    - cilindrada
+    + Alquilar()
+    + Devolver()
+}
+
+class Camioneta {
+    - capacidadCarga
+    + Alquilar()
+    + Devolver()
+}
+
+RentaFacil o-- Cliente
+RentaFacil o-- Vehiculo
+RentaFacil o-- Alquiler
+Cliente o-- Alquiler
+Alquiler *-- Cliente
+Alquiler o-- Vehiculo
+Alquiler *-- "1..3" Vehiculo
+Auto --|> Vehiculo
+Moto --|> Vehiculo
+Camioneta --|> Vehiculo
+
+@enduml
